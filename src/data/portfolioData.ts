@@ -1,4 +1,5 @@
 import { PortfolioProfile, Project, SkillCategory, Experience, Testimonial, Certification, Education } from '../types';
+import profilePhoto from '../../3b3020e6-50fe-4fe2-9117-48160b3740dc.jpg';
 
 export const initialProfile: PortfolioProfile = {
   name: "Ishaan Anand",
@@ -15,7 +16,7 @@ export const initialProfile: PortfolioProfile = {
     leetcode: "https://leetcode.com/u/ISHAANANAND1603/",
     email: "mailto:ishaananand0316@gmail.com"
   },
-  avatarUrl: "3b3020e6-50fe-4fe2-9117-48160b3740dc (1).jpg",
+  avatarUrl: profilePhoto,
   resumeUrl: "#",
   stats: {
     yearsExperience: "2+",

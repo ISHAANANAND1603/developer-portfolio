@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { PortfolioProfile } from '../types';
+import { initialProfile } from '../data/portfolioData';
 import {
   ArrowRight,
   Sparkles,
@@ -209,9 +210,13 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Profile Image Container */}
               <div className="relative aspect-square overflow-hidden bg-black mb-4 group border border-white/10">
                 <img
-                  src={profile.avatarUrl}
+                  src={profile.avatarUrl || initialProfile.avatarUrl}
                   alt={profile.name}
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = initialProfile.avatarUrl;
+                  }}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
 
