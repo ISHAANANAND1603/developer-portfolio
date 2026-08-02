@@ -1,16 +1,11 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Project, ProjectCategory } from '../types';
+import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { 
-  Search, 
   ExternalLink, 
   Github, 
-  Sparkles, 
-  ArrowUpRight, 
-  FolderGit2,
-  Filter,
-  CheckCircle
+  ArrowUpRight
 } from 'lucide-react';
 
 interface ProjectsProps {
@@ -19,223 +14,195 @@ interface ProjectsProps {
 }
 
 export const Projects: React.FC<ProjectsProps> = ({ projects, darkMode }) => {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
-  const categories: { id: ProjectCategory; label: string }[] = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'fullstack', label: 'Full Stack' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'backend', label: 'Backend' },
-  ];
-
-  const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
-      const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory;
-      const matchesSearch = 
-        project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        project.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
-      return matchesCategory && matchesSearch;
-    });
-  }, [projects, selectedCategory, searchQuery]);
-
   return (
-    <section id="projects" className="py-24 relative border-b border-white/10">
+    <section id="projects" className={`py-24 relative border-b ${darkMode ? 'border-[#30363D]' : 'border-[#D0D7DE]'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b ${darkMode ? 'border-[#30363D]' : 'border-[#D0D7DE]'}`}
+        >
           <div>
-            <div className="text-xs font-bold text-[#FF3E00] uppercase tracking-[0.3em] mb-2">
-              02 // FEATURED WORK
-            </div>
-            <h2 className="text-4xl sm:text-6xl font-black uppercase tracking-tighter">
-              FEATURED <span className={`text-transparent ${darkMode ? 'text-stroke-light' : 'text-stroke-dark'}`}>PROJECTS</span>
+            <h2 className={`text-4xl sm:text-6xl font-black uppercase tracking-tighter ${
+              darkMode ? 'text-[#F0F6FC]' : 'text-[#24292F]'
+            }`}>
+              MY <span className={darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'}>PROJECTS</span>
             </h2>
           </div>
-          <p className={`max-w-md text-xs sm:text-sm font-medium uppercase tracking-wider leading-relaxed ${
-            darkMode ? 'text-white/50' : 'text-neutral-600'
-          }`}>
-            A curated portfolio of production applications, Generative AI tools, and full-stack systems.
-          </p>
-        </div>
-
-        {/* Filters and Search Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12">
-          
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 p-1 border border-white/10 bg-white/5 w-full md:w-auto">
-            {categories.map((cat) => {
-              const isActive = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
-                    isActive
-                      ? 'bg-[#FF3E00] text-white'
-                      : darkMode
-                        ? 'text-white/60 hover:text-white hover:bg-white/10'
-                        : 'text-neutral-600 hover:text-black hover:bg-black/5'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Input */}
-          <div className="relative w-full md:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-            <input
-              type="text"
-              placeholder="Filter by keyword..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full pl-10 pr-4 py-2.5 text-xs font-medium uppercase tracking-wider border transition-all outline-none ${
-                darkMode 
-                  ? 'bg-black/40 border-white/10 text-white focus:border-[#FF3E00] placeholder-white/30' 
-                  : 'bg-white border-black/10 text-black focus:border-[#FF3E00] placeholder-black/40'
-              }`}
-            />
-          </div>
-
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
-        {filteredProjects.length === 0 ? (
-          <div className="text-center py-16 border border-white/10 bg-white/5">
-            <p className="text-sm font-bold uppercase tracking-widest text-white/40">No projects found matching filter.</p>
-            <button
-              onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-              className="mt-3 text-xs font-bold uppercase tracking-wider text-[#FF3E00] hover:underline"
-            >
-              Reset Filters
-            </button>
+        {projects.length === 0 ? (
+          <div className={`text-center py-16 border rounded-2xl ${
+            darkMode ? 'border-[#30363D] bg-[#161B22]' : 'border-[#D0D7DE] bg-[#F6F8FA]'
+          }`}>
+            <p className={`text-sm font-bold uppercase tracking-widest ${
+              darkMode ? 'text-[#8B949E]' : 'text-[#57606A]'
+            }`}>No projects available.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, idx) => (
-              <motion.div
-                key={project.id}
-                whileHover={{ y: -8 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className={`group border transition-all duration-300 flex flex-col justify-between ${
-                  darkMode 
-                    ? 'bg-[#121212] border-white/10 hover:border-[#FF3E00]' 
-                    : 'bg-white border-black/10 hover:border-[#FF3E00]'
-                }`}
-              >
-                <div>
-                  {/* Numbered Header */}
-                  <div className="p-4 pb-2 flex items-center justify-between">
-                    <div className="text-xs font-bold text-[#FF3E00] tracking-widest">
-                      {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-white/10 bg-white/5 text-white/70">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="h-[1px] w-full bg-white/10 mb-4" />
-
-                  {/* Thumbnail Image */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-black border-y border-white/10">
-                    <img
-                      src={project.imageUrl}
-                      alt={project.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale contrast-125 group-hover:grayscale-0"
-                    />
-                    {project.featured && (
-                      <div className="absolute top-2 right-2 px-2 py-0.5 bg-[#FF3E00] text-white text-[9px] font-black uppercase tracking-widest">
-                        Featured
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Card Content Body */}
-                  <div className="p-6 space-y-4">
-                    <div>
-                      <h3 className="text-xl font-extrabold uppercase tracking-tight group-hover:text-[#FF3E00] transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-[#FF3E00] mt-1">
-                        {project.subtitle}
-                      </p>
-                      <p className={`text-xs leading-relaxed line-clamp-3 mt-2 ${
-                        darkMode ? 'text-white/60' : 'text-neutral-600'
+            {projects.map((project, idx) => {
+              return (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: (idx % 3) * 0.1, ease: "easeOut" }}
+                  whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+                  className={`group border rounded-2xl transition-all duration-300 flex flex-col justify-between shadow-md overflow-hidden ${
+                    darkMode 
+                      ? 'bg-[#161B22] border-[#30363D] hover:border-[#58A6FF]' 
+                      : 'bg-[#F6F8FA] border-[#D0D7DE] hover:border-[#0969DA]'
+                  }`}
+                >
+                  <div>
+                    {/* Numbered Header */}
+                    <div className="p-4 pb-2 flex items-center justify-between">
+                      <div className={`text-xs font-black tracking-widest ${
+                        darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'
                       }`}>
-                        {project.description}
-                      </p>
+                        {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                      </div>
+                      <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                        darkMode 
+                          ? 'border-[#58A6FF]/30 bg-[#58A6FF]/10 text-[#58A6FF]' 
+                          : 'border-[#0969DA]/30 bg-[#0969DA]/10 text-[#0969DA]'
+                      }`}>
+                        {project.category}
+                      </span>
+                    </div>
+                    <div className={`h-[1px] w-full ${darkMode ? 'bg-[#30363D]' : 'bg-[#D0D7DE]'} mb-3`} />
+
+                    {/* Thumbnail Image */}
+                    <div className={`relative aspect-video w-full overflow-hidden border-y ${
+                      darkMode ? 'bg-[#0D1117] border-[#30363D]' : 'bg-white border-[#D0D7DE]'
+                    }`}>
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      {project.featured && (
+                        <div className={`absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm ${
+                          darkMode ? 'bg-[#58A6FF] text-[#0D1117]' : 'bg-[#0969DA] text-white'
+                        }`}>
+                          Featured
+                        </div>
+                      )}
                     </div>
 
-                    {/* Metrics Row if present */}
-                    {project.metrics && project.metrics.length > 0 && (
-                      <div className="p-2.5 border border-white/10 bg-black/40 grid grid-cols-2 gap-2 text-center">
-                        {project.metrics.slice(0, 2).map((m, mIdx) => (
-                          <div key={mIdx}>
-                            <div className="text-xs font-black text-[#FF3E00]">{m.value}</div>
-                            <div className="text-[9px] font-bold uppercase text-white/50">{m.label}</div>
-                          </div>
+                    {/* Card Content Body */}
+                    <div className="p-6 space-y-4">
+                      <div>
+                        <h3 className={`text-xl font-extrabold uppercase tracking-tight transition-colors ${
+                          darkMode ? 'text-[#F0F6FC] group-hover:text-[#58A6FF]' : 'text-[#24292F] group-hover:text-[#0969DA]'
+                        }`}>
+                          {project.title}
+                        </h3>
+                        <p className={`text-xs font-semibold uppercase tracking-widest mt-1 ${
+                          darkMode ? 'text-[#8B949E]' : 'text-[#57606A]'
+                        }`}>
+                          {project.subtitle}
+                        </p>
+                        <p className={`text-xs leading-relaxed line-clamp-3 mt-2 ${
+                          darkMode ? 'text-[#8B949E]' : 'text-[#57606A]'
+                        }`}>
+                          {project.description}
+                        </p>
+                      </div>
+
+                      {/* Metrics Row if present */}
+                      {project.metrics && project.metrics.length > 0 && (
+                        <div className={`p-2.5 rounded-xl border grid grid-cols-2 gap-2 text-center ${
+                          darkMode ? 'border-[#30363D] bg-[#0D1117]' : 'border-[#D0D7DE] bg-white'
+                        }`}>
+                          {project.metrics.slice(0, 2).map((m, mIdx) => (
+                            <div key={mIdx}>
+                              <div className={`text-xs font-black ${darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'}`}>{m.value}</div>
+                              <div className={`text-[9px] font-bold uppercase ${darkMode ? 'text-[#8B949E]' : 'text-[#57606A]'}`}>{m.label}</div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Tech Tags */}
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.tags.slice(0, 4).map((tag) => (
+                          <span
+                            key={tag}
+                            className={`px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md border ${
+                              darkMode 
+                                ? 'bg-[#0D1117] border-[#30363D] text-[#8B949E]' 
+                                : 'bg-[#FFFFFF] border-[#D0D7DE] text-[#57606A]'
+                            }`}
+                          >
+                            {tag}
+                          </span>
                         ))}
                       </div>
-                    )}
-
-                    {/* Tech Tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.slice(0, 4).map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/10 bg-white/5 text-white/70"
-                        >
-                          {tag}
-                        </span>
-                      ))}
                     </div>
                   </div>
-                </div>
 
-                {/* Footer Link Buttons */}
-                <div className="p-6 pt-0 border-t border-white/10 flex items-center justify-between gap-2 mt-4">
-                  <button
-                    onClick={() => setActiveProject(project)}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FF3E00] hover:underline flex items-center gap-1"
-                  >
-                    <span>View Architecture</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+                  {/* Footer Link Buttons */}
+                  <div className={`p-6 pt-3 border-t flex items-center justify-between gap-2 mt-2 ${
+                    darkMode ? 'border-[#30363D]' : 'border-[#D0D7DE]'
+                  }`}>
+                    <button
+                      onClick={() => setActiveProject(project)}
+                      className={`text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1 ${
+                        darkMode ? 'text-[#58A6FF] hover:text-[#388BFD]' : 'text-[#0969DA] hover:text-[#0860CA]'
+                      }`}
+                    >
+                      <span>View Architecture</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
 
-                  <div className="flex items-center gap-2">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 border border-white/10 hover:border-[#FF3E00] text-white/70 hover:text-white transition-colors"
-                        aria-label="GitHub"
-                      >
-                        <Github className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 border border-white/10 hover:border-[#FF3E00] text-[#FF3E00] transition-colors"
-                        aria-label="Demo"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`p-2 rounded-lg border transition-colors ${
+                            darkMode 
+                              ? 'border-[#30363D] text-[#8B949E] hover:border-[#58A6FF] hover:text-[#58A6FF]' 
+                              : 'border-[#D0D7DE] text-[#57606A] hover:border-[#0969DA] hover:text-[#0969DA]'
+                          }`}
+                          aria-label="GitHub"
+                        >
+                          <Github className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`p-2 rounded-lg border transition-colors ${
+                            darkMode 
+                              ? 'border-[#30363D] text-[#58A6FF] hover:border-[#58A6FF]' 
+                              : 'border-[#D0D7DE] text-[#0969DA] hover:border-[#0969DA]'
+                          }`}
+                          aria-label="Demo"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         )}
 

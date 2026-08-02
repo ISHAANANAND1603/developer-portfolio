@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { SkillCategory } from '../types';
 import { TechLogo } from './TechLogos';
@@ -8,7 +8,6 @@ import {
   Sparkles, 
   Cloud, 
   Layout, 
-  Search,
   Cpu
 } from 'lucide-react';
 
@@ -18,119 +17,107 @@ interface SkillsProps {
 }
 
 export const Skills: React.FC<SkillsProps> = ({ categories, darkMode }) => {
-  const [skillSearch, setSkillSearch] = useState('');
-
-  const renderIcon = (iconName: string) => {
+  const renderIcon = (iconName: string, darkMode: boolean) => {
+    const cls = `w-5 h-5 ${darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'}`;
     switch (iconName) {
-      case 'Code2': return <Code2 className="w-5 h-5 text-[#FF3E00]" />;
-      case 'Layout': return <Layout className="w-5 h-5 text-[#FF3E00]" />;
-      case 'Server': return <Server className="w-5 h-5 text-[#FF3E00]" />;
-      case 'Sparkles': return <Sparkles className="w-5 h-5 text-[#FF3E00]" />;
-      case 'Cloud': return <Cloud className="w-5 h-5 text-[#FF3E00]" />;
-      default: return <Cpu className="w-5 h-5 text-[#FF3E00]" />;
+      case 'Code2': return <Code2 className={cls} />;
+      case 'Layout': return <Layout className={cls} />;
+      case 'Server': return <Server className={cls} />;
+      case 'Sparkles': return <Sparkles className={cls} />;
+      case 'Cloud': return <Cloud className={cls} />;
+      default: return <Cpu className={cls} />;
     }
   };
 
   return (
-    <section id="skills" className="py-24 relative border-b border-white/10">
+    <section id="skills" className={`py-24 relative border-b ${darkMode ? 'border-[#30363D]' : 'border-[#D0D7DE]'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className={`mb-16 pb-6 border-b ${darkMode ? 'border-[#30363D]' : 'border-[#D0D7DE]'}`}
+        >
           <div>
-            <div className="text-xs font-bold text-[#FF3E00] uppercase tracking-[0.3em] mb-2">
-              03 // TECHNICAL MATRIX
-            </div>
-            <h2 className="text-4xl sm:text-6xl font-black uppercase tracking-tighter">
-              SKILLS & <span className={`text-transparent ${darkMode ? 'text-stroke-light' : 'text-stroke-dark'}`}>COMPETENCIES</span>
+            <h2 className={`text-4xl sm:text-6xl font-black uppercase tracking-tighter ${
+              darkMode ? 'text-[#F0F6FC]' : 'text-[#24292F]'
+            }`}>
+              SKILLS & <span className={darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'}>COMPETENCIES</span>
             </h2>
           </div>
-          <p className={`max-w-md text-xs sm:text-sm font-medium uppercase tracking-wider leading-relaxed ${
-            darkMode ? 'text-white/50' : 'text-neutral-600'
-          }`}>
-            Proficient across programming languages, modern frameworks, database architecture, and cloud systems.
-          </p>
-        </div>
-
-        {/* Search Bar for Skills */}
-        <div className="max-w-md mx-auto mb-12 relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-          <input
-            type="text"
-            placeholder="Search skill (e.g. C++, Python, React, Node)..."
-            value={skillSearch}
-            onChange={(e) => setSkillSearch(e.target.value)}
-            className={`w-full pl-11 pr-4 py-3 text-xs font-bold uppercase tracking-wider border transition-all outline-none ${
-              darkMode 
-                ? 'bg-black/40 border-white/10 text-white focus:border-[#FF3E00] placeholder-white/30' 
-                : 'bg-white border-black/10 text-black focus:border-[#FF3E00] placeholder-black/40'
-            }`}
-          />
-        </div>
+        </motion.div>
 
         {/* Skill Category Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((cat, idx) => {
-            const filteredSkills = cat.skills.filter(s => 
-              s.name.toLowerCase().includes(skillSearch.toLowerCase())
-            );
-
-            if (skillSearch && filteredSkills.length === 0) return null;
-
             return (
               <motion.div
                 key={idx}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className={`p-6 sm:p-8 border flex flex-col justify-between transition-all ${
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
+                whileHover={{ y: -6, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+                className={`p-6 sm:p-8 border rounded-2xl flex flex-col justify-between transition-all shadow-md ${
                   darkMode 
-                    ? 'bg-[#121212] border-white/10 hover:border-[#FF3E00]' 
-                    : 'bg-white border-black/10 hover:border-[#FF3E00]'
+                    ? 'bg-[#161B22] border-[#30363D] hover:border-[#58A6FF]' 
+                    : 'bg-[#F6F8FA] border-[#D0D7DE] hover:border-[#0969DA]'
                 }`}
               >
                 <div>
                   {/* Category Header with Numbering */}
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className={`p-2.5 border ${darkMode ? 'border-white/10 bg-white/5' : 'border-black/10 bg-black/5'}`}>
-                        {renderIcon(cat.iconName)}
+                      <div className={`p-2.5 border rounded-xl ${
+                        darkMode ? 'border-[#30363D] bg-[#0D1117]' : 'border-[#D0D7DE] bg-white'
+                      }`}>
+                        {renderIcon(cat.iconName, darkMode)}
                       </div>
                       <div>
-                        <h3 className={`text-lg sm:text-xl font-black uppercase tracking-tight ${darkMode ? 'text-white' : 'text-neutral-900'}`}>
+                        <h3 className={`text-lg sm:text-xl font-black uppercase tracking-tight ${
+                          darkMode ? 'text-[#F0F6FC]' : 'text-[#24292F]'
+                        }`}>
                           {cat.name}
                         </h3>
-                        <p className={`text-[10px] font-bold uppercase tracking-widest ${darkMode ? 'text-white/40' : 'text-neutral-500'}`}>
-                          {filteredSkills.length} Technologies
+                        <p className={`text-[10px] font-bold uppercase tracking-widest ${
+                          darkMode ? 'text-[#8B949E]' : 'text-[#57606A]'
+                        }`}>
+                          {cat.skills.length} Technologies
                         </p>
                       </div>
                     </div>
-                    <div className="text-xs font-bold text-[#FF3E00] tracking-widest">
+                    <div className={`text-xs font-bold tracking-widest ${
+                      darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'
+                    }`}>
                       0{idx + 1}
                     </div>
                   </div>
 
-                  <div className={`h-[1px] w-full mb-6 ${darkMode ? 'bg-white/10' : 'bg-black/10'}`} />
+                  <div className={`h-[1px] w-full mb-6 ${darkMode ? 'bg-[#30363D]' : 'bg-[#D0D7DE]'}`} />
 
                   {/* Skills Grid with Official Framework & Language Logos */}
                   <div className="grid grid-cols-1 gap-3">
-                    {filteredSkills.map((skill, sIdx) => (
+                    {cat.skills.map((skill, sIdx) => (
                       <div 
                         key={sIdx} 
-                        className={`p-3.5 border flex items-center justify-between transition-all group ${
+                        className={`p-3.5 border rounded-xl flex items-center justify-between transition-all group ${
                           darkMode 
-                            ? 'bg-black/40 border-white/10 hover:border-[#FF3E00] hover:bg-black/60' 
-                            : 'bg-neutral-50 border-black/10 hover:border-[#FF3E00] hover:bg-neutral-100'
+                            ? 'bg-[#0D1117] border-[#30363D] hover:border-[#58A6FF]' 
+                            : 'bg-white border-[#D0D7DE] hover:border-[#0969DA]'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className={`p-2 border shrink-0 flex items-center justify-center rounded-none group-hover:scale-105 transition-transform ${
-                            darkMode ? 'border-white/10 bg-black/40' : 'border-black/10 bg-white'
+                          <div className={`p-2 border shrink-0 flex items-center justify-center rounded-lg group-hover:scale-105 transition-transform ${
+                            darkMode ? 'border-[#30363D] bg-[#161B22]' : 'border-[#D0D7DE] bg-[#F6F8FA]'
                           }`}>
                             <TechLogo name={skill.name} className="w-6 h-6 shrink-0" />
                           </div>
                           <div className="min-w-0">
-                            <span className={`text-xs sm:text-sm font-black uppercase tracking-wider truncate block ${
-                              darkMode ? 'text-white' : 'text-neutral-900'
+                            <span className={`text-xs sm:text-sm font-bold uppercase tracking-wider truncate block ${
+                              darkMode ? 'text-[#F0F6FC]' : 'text-[#24292F]'
                             }`}>
                               {skill.name}
                             </span>

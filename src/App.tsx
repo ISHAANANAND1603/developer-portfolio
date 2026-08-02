@@ -1,30 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import {
-  initialProfile,
-  initialProjects,
-  initialSkillCategories
+import { 
+  initialProfile, 
+  initialProjects, 
+  initialSkillCategories 
 } from './data/portfolioData';
 import { PortfolioProfile, Project, SkillCategory } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
-import { AiAssistant } from './components/AiAssistant';
+import { ProgrammingProfiles } from './components/ProgrammingProfiles';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { ProfileEditor } from './components/ProfileEditor';
 import { ScheduleModal } from './components/ScheduleModal';
 import { AntigravityCanvas } from './components/AntigravityCanvas';
-
-const isUsableAvatarUrl = (value?: string) => {
-  if (!value) return false;
-  const normalized = value.trim();
-  if (!normalized) return false;
-  if (normalized.startsWith('http://') || normalized.startsWith('https://') || normalized.startsWith('data:') || normalized.startsWith('blob:') || normalized.startsWith('/') || normalized.startsWith('./') || normalized.startsWith('../')) {
-    return true;
-  }
-  return false;
-};
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -37,30 +26,23 @@ export default function App() {
     if (!saved) return initialProfile;
     try {
       const parsed = JSON.parse(saved);
-      // Replace legacy or invalid saved avatars with the bundled default photo.
-      const isOldStockPhoto = !parsed.avatarUrl ||
-        parsed.avatarUrl.includes('photo-1534528741775-53994a69daeb') ||
-        parsed.avatarUrl.includes('photo-1507003211169-0a1dd7228f2d');
-      const shouldUseFallbackAvatar = isOldStockPhoto || !isUsableAvatarUrl(parsed.avatarUrl);
-      return {
-        ...initialProfile,
-        ...parsed,
-        avatarUrl: shouldUseFallbackAvatar ? initialProfile.avatarUrl : parsed.avatarUrl,
-        location: initialProfile.location,
+      const isOldStockPhoto = !parsed.avatarUrl || 
+                              parsed.avatarUrl.includes('photo-1534528741775-53994a69daeb') ||
+                              parsed.avatarUrl.includes('photo-1507003211169-0a1dd7228f2d');
+      const isOldBio = !parsed.bio || parsed.bio.includes('Passionate Full Stack') || !parsed.bio.includes('Manipal University Jaipur');
+      return { 
+        ...initialProfile, 
+        ...parsed, 
+        title: initialProfile.title,
+        bio: isOldBio ? initialProfile.bio : parsed.bio,
+        avatarUrl: isOldStockPhoto ? initialProfile.avatarUrl : parsed.avatarUrl,
+        location: initialProfile.location, 
         socialLinks: {
           ...initialProfile.socialLinks,
           ...parsed.socialLinks,
           linkedin: initialProfile.socialLinks.linkedin,
           leetcode: initialProfile.socialLinks.leetcode,
           twitter: undefined
-        },
-        stats: {
-          ...initialProfile.stats,
-          ...parsed.stats,
-          yearsExperience: initialProfile.stats.yearsExperience,
-          projectsCompleted: initialProfile.stats.projectsCompleted,
-          contributions: initialProfile.stats.contributions,
-          satisfactionRate: initialProfile.stats.satisfactionRate
         }
       };
     } catch {
@@ -71,7 +53,6 @@ export default function App() {
   const [projects] = useState<Project[]>(initialProjects);
   const [skillCategories] = useState<SkillCategory[]>(initialSkillCategories);
 
-  const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
@@ -87,7 +68,7 @@ export default function App() {
   // Scroll spy for active section
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'projects', 'skills', 'ai-assistant', 'contact'];
+      const sections = ['hero', 'skills', 'projects', 'connect'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -112,19 +93,16 @@ export default function App() {
     localStorage.setItem('portfolio_profile', JSON.stringify(updatedProfile));
   };
 
-  const handleResetProfile = () => {
-    setProfile(initialProfile);
-    localStorage.removeItem('portfolio_profile');
-  };
-
   return (
-    <div className={`min-h-screen relative overflow-hidden transition-colors duration-300 font-sans ${darkMode
-      ? 'bg-[#0A0A0A] text-[#F5F5F5] selection:bg-[#FF3E00] selection:text-white'
-      : 'bg-[#F5F5F3] text-[#121212] selection:bg-[#FF3E00] selection:text-white'
-      }`}>
-      {/* Background Decorative Accent Glows */}
-      <div className="absolute -top-20 -right-20 w-[500px] h-[500px] bg-[#FF3E00] rounded-full blur-[150px] opacity-20 pointer-events-none z-0" />
-      <div className="absolute top-1/2 -left-40 w-[450px] h-[450px] bg-[#FF3E00] rounded-full blur-[160px] opacity-10 pointer-events-none z-0" />
+    <div className={`min-h-screen relative overflow-hidden transition-colors duration-300 font-sans ${
+      darkMode 
+        ? 'bg-[#0D1117] text-[#F0F6FC] selection:bg-[#58A6FF]/30 selection:text-[#F0F6FC]' 
+        : 'bg-[#FFFFFF] text-[#24292F] selection:bg-[#0969DA]/20 selection:text-[#24292F]'
+    }`}>
+      {/* Subtle single-tone ambient glow */}
+      <div className={`absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full blur-[160px] pointer-events-none z-0 ${
+        darkMode ? 'bg-[#58A6FF]/5' : 'bg-[#0969DA]/5'
+      }`} />
 
       {/* Antigravity Interactive Canvas Background */}
       <AntigravityCanvas darkMode={darkMode} />
@@ -134,7 +112,6 @@ export default function App() {
         profile={profile}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
-        onOpenEditor={() => setIsEditorOpen(true)}
         onOpenScheduleModal={() => setIsScheduleModalOpen(true)}
         activeSection={activeSection}
       />
@@ -145,13 +122,7 @@ export default function App() {
           profile={profile}
           darkMode={darkMode}
           onOpenScheduleModal={() => setIsScheduleModalOpen(true)}
-          onOpenEditor={() => setIsEditorOpen(true)}
           onUpdateProfile={handleSaveProfile}
-        />
-
-        <Projects
-          projects={projects}
-          darkMode={darkMode}
         />
 
         <Skills
@@ -159,8 +130,13 @@ export default function App() {
           darkMode={darkMode}
         />
 
-        <AiAssistant
+        <ProgrammingProfiles
           profile={profile}
+          darkMode={darkMode}
+        />
+
+        <Projects
+          projects={projects}
           darkMode={darkMode}
         />
 
@@ -173,16 +149,6 @@ export default function App() {
       {/* Footer */}
       <Footer
         profile={profile}
-        darkMode={darkMode}
-      />
-
-      {/* Profile Editor Modal Drawer */}
-      <ProfileEditor
-        isOpen={isEditorOpen}
-        onClose={() => setIsEditorOpen(false)}
-        profile={profile}
-        onSave={handleSaveProfile}
-        onReset={handleResetProfile}
         darkMode={darkMode}
       />
 

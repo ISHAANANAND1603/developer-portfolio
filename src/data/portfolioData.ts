@@ -1,11 +1,10 @@
 import { PortfolioProfile, Project, SkillCategory, Experience, Testimonial, Certification, Education } from '../types';
-import profilePhoto from '../../3b3020e6-50fe-4fe2-9117-48160b3740dc.jpg';
 
 export const initialProfile: PortfolioProfile = {
   name: "Ishaan Anand",
-  title: "Full Stack & AI Systems Engineer",
-  tagline: "Architecting high-performance web applications, generative AI workflows, and scalable cloud systems.",
-  bio: "Passionate Full Stack & AI Systems Engineer with expertise in React, TypeScript, Node.js, and Generative AI SDKs. Proven track record of building user-centric, responsive web apps, real-time dashboards, and automated AI pipelines with clean code and modern UX.",
+  title: "Full Stack Developer",
+  tagline: "Building modern, responsive, and scalable web applications with React, Node.js, Express, and MongoDB.",
+  bio: "I'm a B.Tech Computer Science (IoT & Intelligent Systems) student at Manipal University Jaipur and an aspiring Full-Stack Software Engineer. I specialize in building modern, responsive, and scalable web applications using React, Node.js, Express.js, MongoDB, and JavaScript. From designing intuitive user interfaces to developing secure back-end services, I enjoy transforming ideas into reliable digital solutions.",
   location: "Jaipur, India",
   email: "ishaananand0316@gmail.com",
   availability: "Available for Full-time Roles & Senior Consulting",
@@ -16,12 +15,12 @@ export const initialProfile: PortfolioProfile = {
     leetcode: "https://leetcode.com/u/ISHAANANAND1603/",
     email: "mailto:ishaananand0316@gmail.com"
   },
-  avatarUrl: profilePhoto,
+  avatarUrl: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
   resumeUrl: "#",
   stats: {
-    yearsExperience: "2+",
-    projectsCompleted: "2",
-    contributions: "",
+    yearsExperience: "4+",
+    projectsCompleted: "28+",
+    contributions: "1.2k+",
     satisfactionRate: "99%"
   }
 };
@@ -97,27 +96,32 @@ export const initialTestimonials: Testimonial[] = [];
 export const initialEducation: Education[] = [
   {
     id: "edu-1",
-    degree: "B.S. in Computer Science & Engineering",
-    institution: "University of California, Davis",
-    location: "Davis, CA",
-    period: "2018 - 2022",
-    gpa: "3.88 / 4.0",
-    coursework: ["Distributed Systems", "Artificial Intelligence", "Web Architecture", "Algorithms & Data Structures", "Software Engineering"]
+    degree: "B. Tech CSE - (IoT and Intelligent Systems)",
+    institution: "Manipal University Jaipur",
+    location: "Jaipur, India",
+    period: "2023 - 2027",
+    coursework: ["Data Structures & Algorithms", "C++ Programming", "Web Development", "IoT & Intelligent Systems", "Database Management"]
   }
 ];
 
 export const initialCertifications: Certification[] = [
   {
     id: "cert-1",
-    name: "Google Cloud Certified Professional Cloud Architect",
-    issuer: "Google Cloud",
-    date: "2024"
+    name: "C Programming",
+    issuer: "University of California (Coursera)",
+    date: "Certified"
   },
   {
     id: "cert-2",
-    name: "Meta Professional Full Stack Engineer",
-    issuer: "Meta",
-    date: "2023"
+    name: "C++ Programming Part A",
+    issuer: "University of California (Coursera)",
+    date: "Certified"
+  },
+  {
+    id: "cert-3",
+    name: "C++ Programming Part B",
+    issuer: "University of California (Coursera)",
+    date: "Certified"
   }
 ];
 

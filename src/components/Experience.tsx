@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Experience as ExperienceType, Education, Certification } from '../types';
 import { 
   Briefcase, 
@@ -31,11 +32,15 @@ export const Experience: React.FC<ExperienceProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/10"
+        >
           <div>
-            <div className="text-xs font-bold text-[#FF3E00] uppercase tracking-[0.3em] mb-2">
-              04 // EXPERIENCE & CAREER
-            </div>
+
             <h2 className="text-4xl sm:text-6xl font-black uppercase tracking-tighter">
               CAREER & <span className={`text-transparent ${darkMode ? 'text-stroke-light' : 'text-stroke-dark'}`}>LEADERSHIP</span>
             </h2>
@@ -45,10 +50,16 @@ export const Experience: React.FC<ExperienceProps> = ({
           }`}>
             Proven track record delivering scalable applications, driving product outcomes, and scaling engineering systems.
           </p>
-        </div>
+        </motion.div>
 
         {/* Tab Selection */}
-        <div className="flex justify-center mb-12">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="flex justify-center mb-12"
+        >
           <div className={`inline-flex p-1 border ${
             darkMode ? 'border-white/10 bg-white/5' : 'border-black/10 bg-black/5'
           }`}>
@@ -88,13 +99,20 @@ export const Experience: React.FC<ExperienceProps> = ({
               <span>Certifications</span>
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Content Views */}
         {activeTab === 'work' && (
           <div className="relative border-l-2 border-[#FF3E00]/40 ml-4 sm:ml-8 lg:ml-12 pl-6 sm:pl-8 space-y-12">
             {experiences.map((exp, idx) => (
-              <div key={exp.id} className="relative group">
+              <motion.div 
+                key={exp.id} 
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.1, ease: "easeOut" }}
+                className="relative group"
+              >
                 
                 {/* Timeline Dot */}
                 <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-5 h-5 rounded-none bg-[#FF3E00] ring-4 ring-[#0A0A0A] flex items-center justify-center">
@@ -178,16 +196,19 @@ export const Experience: React.FC<ExperienceProps> = ({
 
                 </div>
 
-              </div>
+              </motion.div>
             ))}
           </div>
         )}
 
         {activeTab === 'education' && (
           <div className="max-w-3xl mx-auto space-y-6">
-            {education.map((edu) => (
-              <div
+            {education.map((edu, idx) => (
+              <motion.div
                 key={edu.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
                 className={`p-6 sm:p-8 border ${
                   darkMode ? 'bg-[#121212] border-white/10' : 'bg-white border-black/10'
                 }`}
@@ -220,16 +241,19 @@ export const Experience: React.FC<ExperienceProps> = ({
                     </div>
                   </div>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         )}
 
         {activeTab === 'certs' && (
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {certifications.map((cert) => (
-              <div
+            {certifications.map((cert, idx) => (
+              <motion.div
                 key={cert.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
                 className={`p-6 border flex items-start gap-4 ${
                   darkMode ? 'bg-[#121212] border-white/10' : 'bg-white border-black/10'
                 }`}
@@ -243,7 +267,7 @@ export const Experience: React.FC<ExperienceProps> = ({
                   </h3>
                   <p className="text-xs font-bold uppercase tracking-wider text-white/50 mt-1">{cert.issuer} • {cert.date}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

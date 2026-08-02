@@ -1,6 +1,7 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Testimonial } from '../types';
-import { Quote, Star } from 'lucide-react';
+import { Quote } from 'lucide-react';
 
 interface TestimonialsProps {
   testimonials: Testimonial[];
@@ -13,7 +14,13 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, darkMo
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-white/10"
+        >
           <div>
             <div className="text-xs font-bold text-[#FF3E00] uppercase tracking-[0.3em] mb-2">
               06 // ENDORSEMENTS
@@ -27,13 +34,18 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, darkMo
           }`}>
             What engineering managers, architects, and founders say about collaborating with Ishaan.
           </p>
-        </div>
+        </motion.div>
 
         {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((test, idx) => (
-            <div
+            <motion.div
               key={test.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
+              whileHover={{ y: -6, transition: { type: "spring", stiffness: 300, damping: 20 } }}
               className={`p-6 sm:p-8 border flex flex-col justify-between transition-all duration-300 ${
                 darkMode 
                   ? 'bg-[#121212] border-white/10 hover:border-[#FF3E00]' 
@@ -72,7 +84,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ testimonials, darkMo
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

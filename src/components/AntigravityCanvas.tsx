@@ -71,9 +71,10 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
         const baseVy = -(Math.random() * 0.6 + 0.2);
         const baseVx = (Math.random() - 0.5) * 0.4;
 
-        let color = '#FF3E00';
+        const accentColors = [darkMode ? '#58A6FF' : '#0969DA'];
+        let color = accentColors[0];
         if (!isAccent) {
-          color = darkMode ? 'rgba(255, 255, 255, 0.45)' : 'rgba(15, 23, 42, 0.45)';
+          color = darkMode ? 'rgba(240, 246, 252, 0.25)' : 'rgba(36, 41, 47, 0.25)';
         }
 
         newParticles.push({
@@ -84,7 +85,7 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
           baseVy,
           vx: baseVx,
           vy: baseVy,
-          opacity: Math.random() * 0.5 + 0.2,
+          opacity: Math.random() * 0.25 + 0.1,
           char,
           type: isAccent ? 'accent' : isGlyph ? 'glyph' : isRing ? 'ring' : 'dot',
           color,
@@ -108,6 +109,22 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
       mouseRef.current.active = false;
     };
 
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY;
+      lastScrollY = currentScrollY;
+      scrollVelocity = delta * 0.15;
+
+      // Apply scroll impulse to particles
+      particlesRef.current.forEach((p) => {
+        p.vy -= scrollVelocity * 0.08;
+        p.vx += (Math.random() - 0.5) * Math.abs(scrollVelocity) * 0.05;
+      });
+    };
+
     const handleClick = (e: MouseEvent) => {
       // Repel explosion on click
       const cx = e.clientX;
@@ -129,6 +146,7 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
     window.addEventListener('click', handleClick);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -182,13 +200,13 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
           ctx.globalAlpha = p.opacity;
           ctx.fillText(p.char, -p.size / 2, p.size / 3);
         } else if (p.type === 'accent') {
-          ctx.fillStyle = '#FF3E00';
+          ctx.fillStyle = p.color;
           ctx.globalAlpha = p.opacity;
           ctx.beginPath();
           ctx.arc(0, 0, p.size, 0, Math.PI * 2);
           ctx.fill();
         } else if (p.type === 'ring') {
-          ctx.strokeStyle = darkMode ? 'rgba(255, 62, 0, 0.4)' : 'rgba(255, 62, 0, 0.3)';
+          ctx.strokeStyle = p.color;
           ctx.lineWidth = 1;
           ctx.globalAlpha = p.opacity;
           ctx.beginPath();
@@ -216,8 +234,8 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.12;
-            ctx.strokeStyle = darkMode ? `rgba(255, 62, 0, ${alpha})` : `rgba(220, 50, 0, ${alpha})`;
+            const alpha = (1 - dist / maxDistance) * 0.08;
+            ctx.strokeStyle = darkMode ? `rgba(88, 166, 255, ${alpha})` : `rgba(9, 105, 218, ${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
@@ -238,6 +256,7 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('click', handleClick);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, [darkMode, antigravityEnabled, antiGravityMode]);
 
@@ -251,11 +270,15 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
 
       {/* Floating Antigravity Interactive HUD Badge */}
       {hudVisible && (
-        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-black/80 backdrop-blur-xl border border-white/15 p-1.5 pr-3 rounded-full shadow-2xl text-white animate-fade-in">
+        <div className={`fixed bottom-6 right-6 z-40 flex items-center gap-2 backdrop-blur-xl border p-1.5 pr-3 rounded-full shadow-xl transition-colors animate-fade-in ${
+          darkMode ? 'bg-[#161B22]/90 border-[#30363D] text-[#F0F6FC]' : 'bg-[#F6F8FA]/90 border-[#D0D7DE] text-[#24292F]'
+        }`}>
           <button
             onClick={() => setAntigravityEnabled(!antigravityEnabled)}
             className={`p-2 rounded-full transition-all flex items-center justify-center ${
-              antigravityEnabled ? 'bg-[#FF3E00] text-white shadow-lg shadow-[#FF3E00]/40' : 'bg-white/10 text-slate-400'
+              antigravityEnabled 
+                ? darkMode ? 'bg-[#58A6FF] text-[#0D1117]' : 'bg-[#0969DA] text-white' 
+                : darkMode ? 'bg-[#30363D] text-[#8B949E]' : 'bg-[#D0D7DE] text-[#57606A]'
             }`}
             title="Toggle Anti-Gravity Floating Physics"
           >
@@ -263,17 +286,19 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
           </button>
 
           <div className="flex flex-col text-left pr-1">
-            <span className="text-[9px] font-black uppercase tracking-widest text-[#FF3E00]">
+            <span className={`text-[9px] font-black uppercase tracking-widest ${
+              darkMode ? 'text-[#58A6FF]' : 'text-[#0969DA]'
+            }`}>
               Anti-Gravity Physics
             </span>
-            <span className="text-[11px] font-bold text-white flex items-center gap-1">
+            <span className="text-[11px] font-bold flex items-center gap-1">
               {antigravityEnabled ? (
                 <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                  <span className={`w-1.5 h-1.5 rounded-full ${darkMode ? 'bg-[#58A6FF]' : 'bg-[#0969DA]'} animate-ping`} />
                   <span>Zero-G Active</span>
                 </>
               ) : (
-                <span className="text-slate-400">Paused</span>
+                <span className={darkMode ? 'text-[#8B949E]' : 'text-[#57606A]'}>Paused</span>
               )}
             </span>
           </div>
@@ -282,9 +307,9 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
             <button
               onClick={() => setAntiGravityMode(antiGravityMode === 'gentle' ? 'hyper' : 'gentle')}
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all ${
-                antiGravityMode === 'hyper'
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                  : 'bg-white/5 text-slate-300 border-white/10 hover:border-[#FF3E00]'
+                darkMode
+                  ? 'bg-[#0D1117] text-[#58A6FF] border-[#30363D] hover:border-[#58A6FF]'
+                  : 'bg-[#FFFFFF] text-[#0969DA] border-[#D0D7DE] hover:border-[#0969DA]'
               }`}
             >
               {antiGravityMode === 'hyper' ? 'Hyper Float' : 'Float Mode'}
@@ -293,7 +318,7 @@ export const AntigravityCanvas: React.FC<AntigravityCanvasProps> = ({ darkMode }
 
           <button
             onClick={() => setHudVisible(false)}
-            className="text-slate-500 hover:text-white text-xs pl-1"
+            className={`text-xs pl-1 ${darkMode ? 'text-[#8B949E] hover:text-[#F0F6FC]' : 'text-[#57606A] hover:text-[#24292F]'}`}
             title="Minimize HUD"
           >
             ×

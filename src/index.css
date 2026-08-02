@@ -1,31 +1,18 @@
 @import "tailwindcss";
 
-@layer utilities {
-  .text-stroke-light {
-    -webkit-text-stroke: 1.5px #F5F5F5;
-  }
-  .text-stroke-dark {
-    -webkit-text-stroke: 1.5px #0A0A0A;
-  }
-  .text-stroke-orange {
-    -webkit-text-stroke: 1.5px #FF3E00;
-  }
-  .text-stroke-sm {
-    -webkit-text-stroke: 1px currentColor;
-  }
-}
-
-/* Custom scrollbar for dark brutalist theme */
+/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #0D1117;
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: #30363D;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF3E00;
+  background: #58A6FF;
 }
+
+
